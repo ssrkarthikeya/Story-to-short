@@ -1,0 +1,21 @@
+FROM langflowai/langflow:latest
+
+# Ensure pip is up to date
+RUN /app/.venv/bin/python -m ensurepip --upgrade
+
+# Install additional packages including PDF loaders
+RUN /app/.venv/bin/python -m pip install \
+    PyPDF2 \
+    langchain-community
+
+# Set PATH to use virtual environment
+ENV PATH="/app/.venv/bin:$PATH"
+
+# Create data directory for persistence
+RUN mkdir -p /app/data
+
+# Expose port
+EXPOSE 7860
+
+# Default command
+CMD ["python", "-m", "langflow", "run", "--host", "0.0.0.0", "--port", "7860"]
